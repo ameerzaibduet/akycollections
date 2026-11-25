@@ -116,11 +116,11 @@ export default function ProductDetailPage({ params }: Props) {
   const relatedProductGroups = groupRelatedProductsByCategory(Products, product)
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#fafaf9] to-white text-slate-950">
+    <main className="min-h-screen bg-cream text-navy">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10">
         <Link
           href="/products"
-          className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-orange-600"
+          className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-navy/60 transition-colors hover:text-gold"
         >
           <ArrowLeft className="size-4" />
           Back to products
@@ -128,7 +128,7 @@ export default function ProductDetailPage({ params }: Props) {
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="lg:sticky lg:top-20">
-            <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white shadow-[0_20px_60px_rgba(15,23,42,0.06)]">
+            <div className="overflow-hidden border border-gold/40 bg-white">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={mainImage}
@@ -167,20 +167,20 @@ export default function ProductDetailPage({ params }: Props) {
           </div>
 
           <div className="flex flex-col">
-            <p className="text-xs font-bold uppercase tracking-wider text-orange-500">
+            <p className="text-xs font-bold uppercase tracking-wider text-gold">
               {product.category}
             </p>
 
-            <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+            <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
               {product.name}
             </h1>
 
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <p className="text-3xl font-black tabular-nums text-orange-500 sm:text-4xl">
+              <p className="font-display text-3xl tabular-nums text-gold sm:text-4xl">
                 {formatPrice(product.price)}
               </p>
-              <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
-                Free delivery
+              <span className="border border-gold/50 bg-white px-3 py-1 text-xs font-bold text-navy">
+                Complimentary delivery
               </span>
             </div>
 
@@ -207,8 +207,8 @@ export default function ProductDetailPage({ params }: Props) {
                       className={clsx(
                         "rounded-full border px-4 py-2 text-sm font-medium transition-all",
                         selectedSize === size
-                          ? "border-slate-900 bg-slate-900 text-white"
-                          : "border-slate-200 bg-white text-slate-700 hover:border-orange-300"
+                          ? "border-navy bg-navy text-cream"
+                          : "border-gold/40 bg-white text-navy hover:border-gold"
                       )}
                     >
                       {size}
@@ -221,14 +221,14 @@ export default function ProductDetailPage({ params }: Props) {
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
               <Button
                 onClick={handleBuyNow}
-                className="h-14 flex-1 rounded-2xl bg-orange-500 text-base font-bold text-white shadow-lg shadow-orange-500/30 hover:bg-orange-600 sm:order-2"
+                className="h-14 flex-1 rounded-none bg-gold text-base font-bold text-navy hover:bg-navy hover:text-gold sm:order-2"
               >
                 Buy Now
               </Button>
               <Button
                 onClick={handleAddToCart}
                 variant="outline"
-                className="h-14 flex-1 rounded-2xl border-2 border-slate-900 text-base font-bold text-slate-900 hover:bg-slate-50 sm:order-1"
+                className="h-14 flex-1 rounded-none border-2 border-navy text-base font-bold text-navy hover:bg-navy hover:text-cream sm:order-1"
               >
                 <ShoppingBag className="mr-2 size-5" />
                 Add to Cart
@@ -241,7 +241,7 @@ export default function ProductDetailPage({ params }: Props) {
                   key={i}
                   className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600"
                 >
-                  <Check className="size-3.5 shrink-0 text-orange-500" />
+                  <Check className="size-3.5 shrink-0 text-gold" />
                   {line}
                 </li>
               ))}
@@ -259,8 +259,8 @@ export default function ProductDetailPage({ params }: Props) {
                       className={clsx(
                         "rounded-full border px-4 py-2 text-sm font-medium transition-all",
                         selectedCC === cc
-                          ? "border-slate-900 bg-slate-900 text-white"
-                          : "border-slate-200 bg-white text-slate-700 hover:border-orange-300"
+                          ? "border-navy bg-navy text-cream"
+                          : "border-gold/40 bg-white text-navy hover:border-gold"
                       )}
                     >
                       {cc}
@@ -276,11 +276,11 @@ export default function ProductDetailPage({ params }: Props) {
           <section className="mt-16 border-t border-slate-200/80 pt-14 sm:mt-20">
             <div className="mb-10 flex flex-col items-center text-center">
               <div className="flex items-center gap-2">
-                <Minus className="w-8 text-orange-400" />
-                <span className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
+                <Minus className="w-8 text-gold" />
+                <span className="text-xs font-bold uppercase tracking-[0.3em] text-gold">
                   You may also like
                 </span>
-                <Minus className="w-8 text-orange-400" />
+                <Minus className="w-8 text-gold" />
               </div>
               <h2 className="mt-4 font-serif text-3xl tracking-tight text-slate-950 sm:text-4xl">
                 Explore More

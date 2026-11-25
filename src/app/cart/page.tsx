@@ -29,8 +29,8 @@ export default function CartPage() {
   if (!hydrated) return null
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10">
-      <h1 className="text-3xl font-bold mb-6">Your Cart</h1>
+    <div className="max-w-4xl mx-auto px-4 py-10 bg-cream min-h-screen">
+      <h1 className="font-display text-4xl text-navy mb-6">Your bag</h1>
 
       {cart.length === 0 ? (
         <p className="text-gray-500">Your cart is empty.</p>

@@ -1,107 +1,65 @@
-// components/Footer.tsx
-import Link from "next/link"; // Use Next.js Link for better performance
-import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa";
-import { HiOutlineMail, HiOutlinePhone, HiOutlineLocationMarker } from "react-icons/hi";
+import Link from "next/link"
+import { FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp } from "react-icons/fa"
+import { HiOutlineMail, HiOutlinePhone, HiOutlineLocationMarker } from "react-icons/hi"
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#0a0a0a] text-gray-400 pt-16 pb-8 overflow-hidden">
-      {/* Decorative Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
-
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16">
-          
-          {/* Brand Section - Takes up 4 columns */}
-          <div className="lg:col-span-4 space-y-6">
-            <h2 className="text-2xl font-bold text-white tracking-tighter">
-              BIN<span className="text-orange-400">WATAN</span>
-            </h2>
-            <p className="text-sm leading-relaxed max-w-sm">
-              Redefining Pakistani Craftsmanship. We Bring you premium quality goods 
-              that bridge the gap between tradition and modern durability.
+    <footer className="bg-navy text-cream/70">
+      <div className="gold-rule" />
+      <div className="mx-auto max-w-7xl px-6 py-16 md:px-10">
+        <div className="grid gap-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <p className="font-display text-4xl tracking-[0.2em] text-cream">AKY</p>
+            <p className="mt-1 text-[11px] uppercase tracking-[0.4em] text-gold">Collections</p>
+            <p className="mt-5 max-w-sm text-sm leading-7">
+              A curated house of premium covers and seasonal wear — built for durability,
+              finished with a refined look.
             </p>
-            <div className="flex items-center space-x-4">
-              {[
-                { icon: <FaFacebookF />, href: "#", label: "Facebook" },
-                { icon: <FaInstagram />, href: "#", label: "Instagram" },
-                { icon: <FaTiktok />, href: "#", label: "TikTok" },
-                { icon: <FaWhatsapp />, href: "#", label: "WhatsApp" },
-              ].map((social, idx) => (
+            <div className="mt-6 flex gap-3">
+              {[FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp].map((Icon, idx) => (
                 <a
                   key={idx}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-orange-400 hover:text-white transition-all duration-300 border border-white/10"
+                  href="#"
+                  className="grid size-10 place-items-center border border-gold/30 text-gold transition hover:bg-gold hover:text-navy"
                 >
-                  {social.icon}
+                  <Icon />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Links Section - Takes up 2 columns */}
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white mb-6">Explore</h3>
-            <ul className="space-y-4 text-sm">
-              {['Home', 'Shop', 'About Us', 'Contact'].map((item) => (
-                <li key={item}>
-                  <Link href={`/${item.toLowerCase().replace(' ', '')}`} className="hover:text-orange-400 transition-colors duration-200">
-                    {item}
-                  </Link>
-                </li>
-              ))}
+          <div className="md:col-span-2">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Explore</h3>
+            <ul className="mt-5 space-y-3 text-sm">
+              <li><Link href="/" className="hover:text-gold">Home</Link></li>
+              <li><Link href="/products" className="hover:text-gold">Shop</Link></li>
+              <li><Link href="/orders" className="hover:text-gold">My Orders</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-gold">Privacy</Link></li>
             </ul>
           </div>
 
-          {/* Contact Section - Takes up 3 columns */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white mb-6">Get in Touch</h3>
-            <ul className="space-y-4 text-sm">
-              <li className="flex items-start space-x-3">
-                <HiOutlinePhone className="text-orange-400 text-lg shrink-0" />
-                <span>0348 3016937</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <HiOutlineMail className="text-orange-400 text-lg shrink-0" />
-                <span>binwatan@gmail.com</span>
-              </li>
-              <li className="flex items-start space-x-3">
-                <HiOutlineLocationMarker className="text-orange-400 text-lg shrink-0" />
-                <span>Karachi, Pakistan</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Newsletter Section - Takes up 3 columns */}
-          <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white mb-6">Newsletter</h3>
-            <p className="text-xs mb-4">Subscribe for exclusive offers and launches.</p>
-            <form className="flex group">
-              <input 
-                type="email" 
-                placeholder="Your email" 
-                className="bg-white/5 border border-white/10 rounded-l-md px-4 py-2 text-sm w-full focus:outline-none focus:border-emerald-500/50 transition-colors"
-              />
-              <button className="bg-orange-400 hover:bg-white text-white hover:text-orange-400 px-4 py-2 rounded-r-md text-sm font-medium transition-colors">
-                Join
-              </button>
-            </form>
+          <div className="md:col-span-5 space-y-4 text-sm">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Atelier</h3>
+            <p className="flex items-start gap-3">
+              <HiOutlinePhone className="mt-0.5 text-gold" />
+              0348 3016937
+            </p>
+            <p className="flex items-start gap-3">
+              <HiOutlineMail className="mt-0.5 text-gold" />
+              hello@akycollections.com
+            </p>
+            <p className="flex items-start gap-3">
+              <HiOutlineLocationMarker className="mt-0.5 text-gold" />
+              Karachi, Pakistan
+            </p>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-xs">
-            © {new Date().getFullYear()} Bin Watan. All rights reserved.
-          </p>
-          <div className="flex items-center space-x-6 text-[10px] uppercase tracking-widest font-medium">
-            <a href="#" className="hover:text-white transition">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition">Terms of Service</a>
-            <span className="text-gray-600">Made with ❤️ in Pakistan</span>
-          </div>
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-gold/20 pt-6 text-[11px] uppercase tracking-[0.18em] md:flex-row">
+          <p>© {new Date().getFullYear()} AKY Collections. All rights reserved.</p>
+          <p className="text-gold">Crafted in Pakistan</p>
         </div>
       </div>
     </footer>
-  );
+  )
 }

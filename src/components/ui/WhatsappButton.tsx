@@ -37,7 +37,7 @@ const WhatsAppButton: React.FC = () => {
       href={whatsappLink}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed right-5 bottom-10 z-50 flex items-center justify-center w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg transition-all"
+      className="fixed right-5 bottom-10 z-50 flex items-center justify-center w-14 h-14 bg-navy text-gold ring-2 ring-gold hover:bg-gold hover:text-navy shadow-lg transition-all"
     >
       <FaWhatsapp size={28} />
     </a>

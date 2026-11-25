@@ -364,7 +364,7 @@ export async function POST(request: Request) {
     )
 
     console.log(
-      "📤 Sending Bin Watan WhatsApp template"
+      "📤 Sending AKY Collections WhatsApp template"
     )
 
     console.log(

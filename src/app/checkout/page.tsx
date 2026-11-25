@@ -319,7 +319,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#fafaf9] to-white">
+    <div className="min-h-screen bg-cream">
       <div className="mx-auto grid max-w-5xl gap-8 px-4 py-8 lg:grid-cols-[1fr_360px] lg:px-6 lg:py-12">
 
         {/* LEFT */}
@@ -479,7 +479,7 @@ export default function CheckoutPage() {
                         onChange={(e) =>
                           b.set(e.target.checked)
                         }
-                        className="accent-orange-500"
+                        className="accent-gold"
                       />
 
                       {b.label}
@@ -496,7 +496,7 @@ export default function CheckoutPage() {
           <div className="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm">
 
             <div className="mb-4 flex items-center gap-2 text-sm font-bold text-slate-900">
-              <ShoppingBag className="size-4 text-orange-500" />
+              <ShoppingBag className="size-4 text-gold" />
               Order summary
             </div>
 
@@ -546,7 +546,7 @@ export default function CheckoutPage() {
                       </p>
                     </div>
 
-                    <p className="shrink-0 text-sm font-bold text-orange-600">
+                    <p className="shrink-0 text-sm font-bold text-gold">
                       {formatPrice(
                         item.price * item.quantity
                       )}
@@ -556,7 +556,7 @@ export default function CheckoutPage() {
               </ul>
             )}
 
-            <div className="mt-4 flex items-center justify-between rounded-xl bg-slate-900 px-4 py-3 text-white">
+            <div className="mt-4 flex items-center justify-between rounded-none bg-navy px-4 py-3 text-cream">
               <span className="font-semibold">
                 Total
               </span>
@@ -571,7 +571,7 @@ export default function CheckoutPage() {
               disabled={
                 loading || cart.length === 0
               }
-              className="mt-4 h-12 w-full rounded-xl bg-orange-500 text-base font-bold hover:bg-orange-600"
+              className="mt-4 h-12 w-full rounded-none bg-gold text-base font-bold text-navy hover:bg-navy hover:text-gold"
             >
               {loading
                 ? "Placing order..."

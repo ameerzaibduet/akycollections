@@ -17,10 +17,10 @@ export default function PrivacyPolicyPage() {
               1. Introduction
             </h2>
             <p>
-              Bin Watan respects your privacy and is committed to protecting
+              AKY Collections respects your privacy and is committed to protecting
               your personal information. This Privacy Policy explains how we
               collect, use, and protect information when you visit our website
-              or place an order with Bin Watan.
+              or place an order with AKY Collections.
             </p>
           </section>
 
@@ -52,7 +52,7 @@ export default function PrivacyPolicyPage() {
               4. WhatsApp Communications
             </h2>
             <p>
-              If you provide your phone number when placing an order, Bin Watan
+              If you provide your phone number when placing an order, AKY Collections
               may use WhatsApp to communicate with you about your order,
               including order confirmation, delivery updates, and customer
               support.
@@ -110,7 +110,7 @@ export default function PrivacyPolicyPage() {
               8. Your Choices
             </h2>
             <p>
-              You may contact Bin Watan if you have questions about your
+              You may contact AKY Collections if you have questions about your
               personal information or wish to request information about how
               your data is being used.
             </p>
@@ -143,7 +143,7 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p>
               If you have any questions about this Privacy Policy or your
-              personal information, please contact Bin Watan through the
+              personal information, please contact AKY Collections through the
               contact information provided on our website.
             </p>
           </section>

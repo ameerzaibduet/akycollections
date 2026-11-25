@@ -26,37 +26,37 @@ const categories = Array.from(new Set(Products.map((product) => product.category
 
 export default function ProductsPage() {
   return (
-    <main className="min-h-screen bg-[#fbfbfa] text-slate-950">
-      <section className="border-b border-slate-200/80 bg-white">
+    <main className="min-h-screen bg-cream text-navy">
+      <section className="border-b border-gold/30 bg-navy text-cream">
         <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20">
           <div className="max-w-3xl">
             <div className="mb-4 flex items-center gap-2">
-              <Minus className="w-8 text-orange-400" />
-              <span className="text-xs font-bold uppercase tracking-[0.3em] text-orange-400">
-                Premium Covers
+              <Minus className="w-8 text-gold" />
+              <span className="text-xs font-bold uppercase tracking-[0.3em] text-gold">
+                AKY Collections
               </span>
             </div>
-            <h1 className="font-serif text-4xl tracking-tight text-slate-950 sm:text-5xl md:text-6xl">
-              Shop Products
+            <h1 className="font-display text-4xl tracking-tight sm:text-5xl md:text-6xl">
+              The catalogue
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-base leading-7 text-cream/70 sm:text-lg">
               Browse durable bike covers with waterproof protection, open parcel
-              checking, free delivery, and multiple color choices.
+              checking, complimentary delivery, and multiple colour choices.
             </p>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {[
-              { icon: Truck, label: "Free delivery" },
+              { icon: Truck, label: "Complimentary delivery" },
               { icon: ShieldCheck, label: "Waterproof build" },
               { icon: Sparkles, label: `${categories.length} collections` },
             ].map((item) => (
               <div
                 key={item.label}
-                className="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3"
+                className="flex items-center gap-3 border border-gold/40 bg-navy-deep px-4 py-3"
               >
-                <item.icon className="size-5 text-orange-400" />
-                <span className="text-sm font-semibold text-slate-800">{item.label}</span>
+                <item.icon className="size-5 text-gold" />
+                <span className="text-sm font-semibold text-cream">{item.label}</span>
               </div>
             ))}
           </div>

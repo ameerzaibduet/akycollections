@@ -321,7 +321,7 @@ export async function POST(request: Request) {
     )
 
     console.log(
-      "📦 Sending Bin Watan dispatch WhatsApp"
+      "📦 Sending AKY Collections dispatch WhatsApp"
     )
 
     console.log(

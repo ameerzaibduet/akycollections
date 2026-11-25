@@ -1,206 +1,128 @@
 "use client"
 
 import Link from "next/link"
-import { usePathname } from "next/navigation"
 import { useCart } from "@/lib/use-cart"
 import { useCartUI } from "@/lib/use-cart-ui"
 import { useState } from "react"
-import { ShoppingCart, Menu, ChevronDown, X, Home, Package } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { ShoppingBag, Menu, X } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import CartDrawer from "./CartDrawer"
-import Image from "next/image"
 
 export default function Navbar() {
-  const pathname = usePathname()
   const { cart } = useCart()
   const { isCartOpen, openCart, closeCart } = useCartUI()
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [categoryOpen, setCategoryOpen] = useState(false)
 
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0)
-  const categories = ["Parachute", "Rexine", "Car Top Cover", "Rain Suites"]
+  const categories = ["Parachute", "Rexine", "Car Top Cover", "Rain Suites", "Shawls"]
 
   return (
-    <header className="bg-[#1E1E1E] shadow-md sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-4 py-2 flex justify-between items-center relative">
-
-        {/* Logo + text */}
-        <Link href="/" className="flex items-center gap-2 shrink-0">
-          <Image
-            src="/logo.png"
-            alt="Bin Watan"
-            width={40}
-            height={20}
-            className="object-contain"
-          />
-          <span className="text-white font-bold text-lg tracking-wide">
-            BIN <span className="text-[#F97316]">WATAN</span>
-          </span>
-        </Link>
-
-        {/* Desktop Menu */}
-        <nav className="hidden md:flex items-center gap-4 relative">
-          {/* Home Link */}
-          <Link
-            href="/"
-            className="flex items-center gap-1 text-white bg-transparent hover:text-[#F97316] transition-colors text-sm font-medium"
-          >
-            <Home size={16} /> Home
-          </Link>
-
-          {/* Category Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setCategoryOpen(true)}
-            onMouseLeave={() => setCategoryOpen(false)}
-          >
-            <Button
-              variant="ghost"
-              className="flex items-center gap-1 text-white bg-transparent hover:bg-transparent hover:text-[#F97316] transition-colors"
-            >
-              Categories <ChevronDown size={16} />
-            </Button>
-
-            <AnimatePresence>
-              {categoryOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.2 }}
-                  className="absolute left-0 top-full mt-1 bg-[#1E1E1E] border border-[#E5E7EB] p-2 rounded shadow-md w-36 z-50"
-                >
-                  <div className="flex flex-col gap-2">
-                    {categories.map((cat) => (
-                      <Link
-                        key={cat}
-                        href={`/category/${encodeURIComponent(cat)}`}
-                        className="text-white hover:text-[#F97316] text-sm font-medium px-2 py-1 rounded transition-colors"
-                      >
-                        {cat}
-                      </Link>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <Link
-            href="/orders"
-            className="flex items-center gap-1 text-white bg-transparent hover:text-[#F97316] transition-colors text-sm font-medium"
-          >
-            <Package size={16} /> My Orders
-          </Link>
-
-          {/* Cart */}
-          <Button
-            variant="ghost"
-            onClick={openCart}
-            className="relative text-white hover:bg-transparent hover:text-[#F97316]"
-          >
-            <ShoppingCart size={18} />
-            {totalItems > 0 && (
-              <span className="absolute -top-1.5 -right-2 text-xs bg-[#F97316] text-white w-4.5 h-4.5 rounded-full flex items-center justify-center">
-                {totalItems}
-              </span>
-            )}
-          </Button>
-        </nav>
-
-        {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center gap-2 text-white">
-          {/* Cart */}
-          <Button
-            variant="ghost"
-            onClick={openCart}
-            className="relative text-white hover:bg-transparent hover:text-[#F97316]"
-          >
-            <ShoppingCart size={20} />
-            {totalItems > 0 && (
-              <span className="absolute -top-1.5 -right-2 text-xs bg-[#F97316] text-white w-4.5 h-4.5 rounded-full flex items-center justify-center">
-                {totalItems}
-              </span>
-            )}
-          </Button>
-
-          {/* Mobile drawer opener */}
-          <Button
-            variant="ghost"
-            onClick={() => setMobileOpen(true)}
-            className="text-white hover:bg-transparent"
-          >
-            <Menu size={20} />
-          </Button>
-        </div>
-
-        {/* Mobile Drawer */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <>
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 0.5 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="fixed inset-0 bg-black z-40"
-                onClick={() => setMobileOpen(false)}
-              />
-
-              <motion.div
-                initial={{ x: "100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: "100%" }}
-                transition={{ type: "tween", duration: 0.25 }}
-                className="fixed top-0 right-0 h-full w-64 bg-[#1E1E1E] shadow-lg z-50 flex flex-col p-4"
-              >
-                <div className="flex justify-between items-center mb-4">
-                  <span className="text-white text-lg font-bold">Menu</span>
-                  <Button
-                    variant="ghost"
-                    onClick={() => setMobileOpen(false)}
-                    className="text-white hover:bg-transparent"
-                  >
-                    <X size={20} />
-                  </Button>
-                </div>
-                <div className="flex flex-col gap-3">
-                  {/* Home Link */}
-                  <Link
-                    href="/"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-1 text-white text-base font-medium px-2 py-2 rounded hover:text-[#F97316] transition-colors"
-                  >
-                    <Home size={16} /> Home
-                  </Link>
-
-                  {categories.map((cat) => (
-                    <Link
-                      key={cat}
-                      href={`/category/${encodeURIComponent(cat)}`}
-                      onClick={() => setMobileOpen(false)}
-                      className="text-white text-base font-medium px-2 py-2 rounded hover:text-[#F97316] transition-colors"
-                    >
-                      {cat}
-                    </Link>
-                  ))}
-
-                  <Link
-                    href="/orders"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center gap-2 text-white text-base font-medium px-2 py-2 rounded hover:text-[#F97316] transition-colors"
-                  >
-                    <Package size={16} /> My Orders
-                  </Link>
-                </div>
-              </motion.div>
-            </>
-          )}
-        </AnimatePresence>
+    <header className="sticky top-0 z-50">
+      <div className="bg-navy text-gold-soft">
+        <p className="px-4 py-1.5 text-center text-[10px] font-medium uppercase tracking-[0.28em]">
+          Nationwide delivery · Open parcel checking · AKY Collections
+        </p>
       </div>
 
-      {/* Cart Drawer */}
+      <div className="border-b border-gold/40 bg-cream/95 backdrop-blur-md">
+        <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-4 md:px-8">
+          <nav className="hidden items-center gap-6 md:flex">
+            <Link href="/" className="text-[11px] font-semibold uppercase tracking-[0.22em] text-navy hover:text-gold">
+              Home
+            </Link>
+            <Link href="/products" className="text-[11px] font-semibold uppercase tracking-[0.22em] text-navy hover:text-gold">
+              Shop
+            </Link>
+            <Link href="/orders" className="text-[11px] font-semibold uppercase tracking-[0.22em] text-navy hover:text-gold">
+              Orders
+            </Link>
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="justify-self-start text-navy md:hidden"
+            aria-label="Open menu"
+          >
+            <Menu size={22} />
+          </button>
+
+          <Link href="/" className="flex flex-col items-center text-center">
+            <span className="font-display text-3xl font-semibold leading-none tracking-[0.18em] text-navy md:text-4xl">
+              AKY
+            </span>
+            <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.42em] text-gold">
+              Collections
+            </span>
+          </Link>
+
+          <div className="flex items-center justify-end gap-3">
+            <button
+              type="button"
+              onClick={openCart}
+              className="relative inline-flex items-center gap-2 border border-navy/15 bg-white px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-navy transition hover:border-gold hover:text-gold"
+            >
+              <ShoppingBag size={16} />
+              <span className="hidden sm:inline">Bag</span>
+              {totalItems > 0 && (
+                <span className="absolute -right-2 -top-2 grid h-5 min-w-5 place-items-center bg-gold px-1 text-[10px] font-bold text-navy">
+                  {totalItems}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 0.45 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-40 bg-navy-deep"
+              onClick={() => setMobileOpen(false)}
+            />
+            <motion.aside
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "tween", duration: 0.28 }}
+              className="fixed left-0 top-0 z-50 flex h-full w-72 flex-col bg-navy p-6 text-cream"
+            >
+              <div className="mb-8 flex items-center justify-between">
+                <span className="font-display text-2xl tracking-[0.2em]">AKY</span>
+                <button type="button" onClick={() => setMobileOpen(false)} aria-label="Close menu">
+                  <X size={20} className="text-gold" />
+                </button>
+              </div>
+              <div className="flex flex-col gap-1">
+                <Link href="/" onClick={() => setMobileOpen(false)} className="border-b border-white/10 py-3 text-sm uppercase tracking-[0.18em]">
+                  Home
+                </Link>
+                <Link href="/products" onClick={() => setMobileOpen(false)} className="border-b border-white/10 py-3 text-sm uppercase tracking-[0.18em]">
+                  Shop
+                </Link>
+                {categories.map((cat) => (
+                  <Link
+                    key={cat}
+                    href={`/category/${encodeURIComponent(cat)}`}
+                    onClick={() => setMobileOpen(false)}
+                    className="border-b border-white/10 py-3 text-sm uppercase tracking-[0.18em] text-gold-soft"
+                  >
+                    {cat}
+                  </Link>
+                ))}
+                <Link href="/orders" onClick={() => setMobileOpen(false)} className="py-3 text-sm uppercase tracking-[0.18em]">
+                  My Orders
+                </Link>
+              </div>
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
+
       <CartDrawer
         open={isCartOpen}
         onOpenChange={(open) => (open ? openCart() : closeCart())}

@@ -48,18 +48,18 @@ export default function CategoryPage() {
   const heroImage = heroProducts[0]?.cardImage || heroProducts[0]?.image || "/newarrival.png"
 
   return (
-    <main className="min-h-screen bg-[#fbfbfa] pb-20 text-slate-950">
-      <section className="border-b border-slate-200 bg-white">
+    <main className="min-h-screen bg-cream pb-20 text-navy">
+      <section className="border-b border-gold/30 bg-white/50">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-500">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-gold">
               {details.label}
             </p>
-            <h1 className="mt-4 font-serif text-5xl tracking-tight text-slate-950 md:text-7xl">
+            <h1 className="mt-4 font-display text-5xl tracking-tight text-navy md:text-7xl">
               {categoryName}
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 md:text-lg">
@@ -129,7 +129,7 @@ export default function CategoryPage() {
       <section className="mx-auto max-w-7xl px-6 py-14">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-500">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">
               Collection
             </p>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">
@@ -138,7 +138,7 @@ export default function CategoryPage() {
           </div>
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.16em] text-slate-800 transition-colors hover:text-orange-500"
+            className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.16em] text-navy transition-colors hover:text-gold"
           >
             View all products
             <ArrowRight className="size-4" />
@@ -196,7 +196,7 @@ export default function CategoryPage() {
               key={item.title}
               className="rounded-lg border border-slate-200 bg-white p-6 shadow-[0_14px_40px_rgba(15,23,42,0.05)]"
             >
-              <div className="mb-5 grid size-11 place-items-center rounded-md bg-orange-400 text-white">
+              <div className="mb-5 grid size-11 place-items-center bg-navy text-gold">
                 <item.icon className="size-5" />
               </div>
               <h3 className="text-base font-bold text-slate-950">{item.title}</h3>

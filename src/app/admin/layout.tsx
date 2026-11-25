@@ -52,7 +52,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               key={item.href}
               href={item.href}
               className={`text-xl p-2 rounded-md transition-colors ${
-                pathname === item.href ? "text-orange-400 bg-orange-50" : "text-gray-500"
+                pathname === item.href ? "text-gold bg-navy" : "text-gray-500"
               }`}
             >
               {item.icon}
@@ -67,7 +67,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* Desktop Sidebar */}
       <aside className="hidden md:flex flex-col w-64 bg-white border-r p-6 sticky top-0 h-screen">
         <div className="mb-8 px-4">
-          <h2 className="text-2xl font-extrabold text-gray-800 tracking-tight">Admin Panel</h2>
+          <h2 className="text-2xl font-extrabold text-navy tracking-tight">AKY Admin</h2>
           <p className="text-xs text-gray-400 mt-1 uppercase font-semibold">Management</p>
         </div>
 
@@ -80,11 +80,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 href={item.href}
                 className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group ${
                   isActive 
-                    ? "bg-orange-400 text-white shadow-lg shadow-orange-200" 
+                    ? "bg-navy text-gold shadow-lg" 
                     : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                 }`}
               >
-                <span className={`text-lg ${isActive ? "text-white" : "text-gray-400 group-hover:text-orange-400"}`}>
+                <span className={`text-lg ${isActive ? "text-gold" : "text-gray-400 group-hover:text-gold"}`}>
                   {item.icon}
                 </span>
                 <span className="font-medium">{item.name}</span>

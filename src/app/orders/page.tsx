@@ -132,7 +132,7 @@ export default function OrdersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#fafaf9] to-white">
+    <div className="min-h-screen bg-cream">
       <div className="mx-auto max-w-3xl px-4 py-8">
         <div className="mb-6 flex items-center justify-between gap-4">
           <div>
@@ -167,7 +167,7 @@ export default function OrdersPage() {
             <Button
               onClick={handleLookup}
               disabled={loading}
-              className="h-12 rounded-xl bg-orange-500 px-8 font-bold hover:bg-orange-600"
+              className="h-12 rounded-none bg-gold px-8 font-bold text-navy hover:bg-navy hover:text-gold"
             >
               {loading ? "Loading..." : "Load Orders"}
             </Button>
@@ -213,7 +213,7 @@ export default function OrdersPage() {
                   {order.tracking_number && (
                     <p className="text-sm">
                       <span className="font-semibold text-slate-800">Tracking:</span>{" "}
-                      <span className="font-mono text-orange-600">
+                      <span className="font-mono text-gold">
                         {order.tracking_number}
                       </span>
                     </p>
@@ -250,7 +250,7 @@ export default function OrdersPage() {
 
                   <div className="flex justify-between border-t border-slate-100 pt-3">
                     <span className="font-semibold text-slate-700">Total</span>
-                    <span className="text-lg font-black text-orange-500">
+                    <span className="text-lg font-black text-gold">
                       {formatPrice(order.total)}
                     </span>
                   </div>

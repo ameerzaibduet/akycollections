@@ -4,7 +4,7 @@ import { useState } from "react"
 
 export default function WapioTestPage() {
   const [phone, setPhone] = useState("")
-  const [message, setMessage] = useState("Hello from Bin Watan 👋")
+  const [message, setMessage] = useState("Hello from AKY Collections 👋")
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<any>(null)
 

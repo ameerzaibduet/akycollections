@@ -46,13 +46,14 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-black px-4">
-      <div className="w-full max-w-5xl bg-white rounded-2xl shadow-2xl overflow-hidden grid md:grid-cols-2">
+    <div className="min-h-screen flex items-center justify-center bg-navy px-4">
+      <div className="w-full max-w-5xl bg-cream overflow-hidden grid md:grid-cols-2 border border-gold/40">
 
         {/* Left Branding Side */}
-        <div className="hidden md:flex flex-col justify-center items-center bg-black text-white p-12">
-          <h1 className="text-4xl font-bold text-orange-400">BIN WATAN</h1>
-          <p className="mt-4 text-center text-gray-300 max-w-xs">
+        <div className="hidden md:flex flex-col justify-center items-center bg-navy text-cream p-12">
+          <h1 className="font-display text-5xl tracking-[0.18em] text-gold">AKY</h1>
+          <p className="mt-2 text-[11px] uppercase tracking-[0.4em] text-gold-soft">Collections</p>
+          <p className="mt-4 text-center text-cream/70 max-w-xs">
             Secure access for workers and sales team. Manage your dashboard with ease.
           </p>
         </div>
@@ -64,7 +65,7 @@ export default function LoginPage() {
           </h2>
 
           {error && (
-            <div className="bg-orange-100 text-orange-700 p-3 rounded mb-4 text-sm">
+            <div className="bg-gold/20 text-navy p-3 mb-4 text-sm">
               {error}
             </div>
           )}
@@ -78,7 +79,7 @@ export default function LoginPage() {
               <input
                 type="text"
                 required
-                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-orange-400 focus:border-orange-400"
+                className="w-full border border-gold/40 rounded-none px-4 py-2 focus:ring-2 focus:ring-gold focus:border-gold"
                 value={mobile}
                 onChange={(e) => setMobile(e.target.value)}
               />
@@ -91,7 +92,7 @@ export default function LoginPage() {
               <input
                 type="password"
                 required
-                className="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-orange-400 focus:border-orange-400"
+                className="w-full border border-gold/40 rounded-none px-4 py-2 focus:ring-2 focus:ring-gold focus:border-gold"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
@@ -100,7 +101,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-black text-white py-2 rounded-lg hover:bg-orange-400 hover:text-black transition"
+              className="w-full bg-navy text-cream py-2 rounded-none hover:bg-gold hover:text-navy transition"
             >
               {loading ? "Logging in..." : "Login"}
             </button>

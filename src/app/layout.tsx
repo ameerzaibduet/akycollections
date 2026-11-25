@@ -1,18 +1,31 @@
 import "./globals.css"
 import type { Metadata } from "next"
 import Script from "next/script"
+import { Cormorant_Garamond, Outfit } from "next/font/google"
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
 import { CartProvider } from "@/context/CartContext"
 import WhatsappButton from "@/components/ui/WhatsappButton"
 
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-cormorant",
+})
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-outfit",
+})
+
 export const metadata: Metadata = {
-  title: "Bin Watan",
-  description: "Premium Bike Seat Covers by Bin Watan",
+  title: "AKY Collections",
+  description: "Premium bike covers, rainwear and seasonal collections by AKY Collections",
   icons: {
-    icon: "/binwatan.jpeg",
-    shortcut: "/binwatan.jpeg",
-    apple: "/binwatan.jpeg",
+    icon: "/aky-mark.svg",
+    shortcut: "/aky-mark.svg",
+    apple: "/aky-mark.svg",
   },
 }
 
@@ -22,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${cormorant.variable} ${outfit.variable}`}>
       <head>
         {/* ✅ Google Analytics */}
         <Script
@@ -63,7 +76,7 @@ export default function RootLayout({
             }(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
 
-            // ✅ Existing Bin Watan Pixel
+            // Existing storefront pixel
             fbq('init', '1936525783744544');
 
             // ✅ New Meta Pixel

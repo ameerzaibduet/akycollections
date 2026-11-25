@@ -50,7 +50,7 @@ export default function ProductColorPicker({
               className={clsx(
                 "group relative w-[92px] shrink-0 snap-start overflow-hidden rounded-xl border text-left transition-all duration-200",
                 isSelected
-                  ? "border-orange-400 bg-white shadow-md shadow-orange-100 ring-2 ring-orange-400/15"
+                  ? "border-gold bg-white shadow-md ring-2 ring-gold/30"
                   : "border-slate-200/80 bg-white hover:border-slate-300 hover:shadow-sm"
               )}
             >
@@ -69,12 +69,12 @@ export default function ProductColorPicker({
                   className={clsx(
                     "absolute inset-0 transition-opacity duration-200",
                     isSelected
-                      ? "bg-gradient-to-t from-orange-500/20 via-transparent to-transparent opacity-100"
+                      ? "bg-gradient-to-t from-gold/30 via-transparent to-transparent opacity-100"
                       : "opacity-0 group-hover:opacity-100 bg-gradient-to-t from-slate-900/10 to-transparent"
                   )}
                 />
                 {isSelected && (
-                  <span className="absolute right-1.5 top-1.5 grid size-5 place-items-center rounded-full bg-orange-500 text-white shadow-lg">
+                  <span className="absolute right-1.5 top-1.5 grid size-5 place-items-center rounded-full bg-navy text-gold shadow-lg">
                     <Check className="size-3 stroke-[3]" />
                   </span>
                 )}
@@ -84,7 +84,7 @@ export default function ProductColorPicker({
                 <span
                   className={clsx(
                     "size-3.5 shrink-0 rounded-full border border-white shadow ring-1",
-                    isSelected ? "ring-orange-300" : "ring-slate-200"
+                    isSelected ? "ring-gold" : "ring-slate-200"
                   )}
                   style={{ backgroundColor: swatch }}
                 />

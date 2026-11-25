@@ -388,6 +388,6 @@ export async function GET() {
   return NextResponse.json({
     success: true,
     message:
-      "Bin Watan Wapio webhook is active",
+      "AKY Collections Wapio webhook is active",
   })
 }

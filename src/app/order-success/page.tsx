@@ -22,7 +22,7 @@ export default function OrderSuccessPage() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-emerald-50/60 to-white px-4 py-10">
+    <div className="min-h-screen bg-cream px-4 py-10">
       <div className="mx-auto max-w-lg">
         <div className="rounded-3xl border border-emerald-100 bg-white p-6 shadow-lg sm:p-8">
           <div className="text-center">
@@ -86,7 +86,7 @@ export default function OrderSuccessPage() {
                   <span className="font-medium text-slate-800">Address:</span> {order.address},{" "}
                   {order.city}
                 </p>
-                <p className="pt-1 text-base font-black text-orange-500">
+                <p className="pt-1 text-base font-black text-gold">
                   Total: {formatPrice(order.total)}
                 </p>
               </div>
@@ -97,16 +97,16 @@ export default function OrderSuccessPage() {
             </p>
           )}
 
-          <div className="mt-8 rounded-2xl border border-orange-100 bg-orange-50/80 p-4">
-            <p className="text-center text-sm font-bold text-orange-800">
+          <div className="mt-8 border border-gold/40 bg-gold/10 p-4">
+            <p className="text-center text-sm font-bold text-navy">
               Track your order anytime
             </p>
 
             <div className="mt-4 flex flex-col items-center gap-2 text-center">
-              <ArrowDown className="size-5 animate-bounce text-orange-500" />
-              <p className="text-xs leading-relaxed text-orange-900/80">
+              <ArrowDown className="size-5 animate-bounce text-gold" />
+              <p className="text-xs leading-relaxed text-navy/80">
                 Open the menu at the top and tap{" "}
-                <span className="font-bold text-orange-600">My Orders</span> to see status
+                <span className="font-bold text-gold">My Orders</span> to see status
                 updates when your parcel is booked or delivered.
               </p>
               <div className="mt-2 flex items-center gap-1 rounded-full bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm">
@@ -119,7 +119,7 @@ export default function OrderSuccessPage() {
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link href="/orders" className="flex-1">
-              <Button className="h-12 w-full rounded-2xl bg-orange-500 font-bold hover:bg-orange-600">
+              <Button className="h-12 w-full rounded-none bg-gold font-bold text-navy hover:bg-navy hover:text-gold">
                 View My Orders
               </Button>
             </Link>

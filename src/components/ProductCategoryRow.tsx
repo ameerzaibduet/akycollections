@@ -47,7 +47,7 @@ export default function ProductCategoryRow({
       <div className="mb-5 flex items-end justify-between gap-4">
         <div>
           {isCurrentCategory && (
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-500">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold">
               Same collection
             </p>
           )}
@@ -57,7 +57,7 @@ export default function ProductCategoryRow({
         </div>
         <Link
           href={categoryHref}
-          className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-slate-600 transition-colors hover:text-orange-500 sm:inline-flex"
+          className="hidden shrink-0 items-center gap-1 text-sm font-semibold text-navy/70 transition-colors hover:text-gold sm:inline-flex"
         >
           View all
           <ChevronRight className="size-4" />
@@ -85,7 +85,7 @@ export default function ProductCategoryRow({
 
       <Link
         href={categoryHref}
-        className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-slate-600 transition-colors hover:text-orange-500 sm:hidden"
+        className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-navy/70 transition-colors hover:text-gold sm:hidden"
       >
         View all {category}
         <ChevronRight className="size-4" />

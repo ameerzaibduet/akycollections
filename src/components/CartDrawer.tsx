@@ -28,95 +28,83 @@ export default function CartDrawer({ open, onOpenChange }: Props) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-black/40 z-40 transition-opacity" />
-        <Dialog.Content className="fixed right-0 top-0 h-full w-[400px] bg-white z-50 p-6 shadow-lg overflow-y-auto transition-transform">
-          <div className="flex justify-between items-center mb-4">
-            <Dialog.Title className="text-xl font-bold">Your Cart</Dialog.Title>
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-navy/50" />
+        <Dialog.Content className="fixed right-0 top-0 z-50 h-full w-[400px] overflow-y-auto border-l border-gold/40 bg-cream p-6">
+          <div className="mb-6 flex items-center justify-between">
+            <Dialog.Title className="font-display text-3xl text-navy">Your bag</Dialog.Title>
             <Dialog.Close asChild>
-              <button>
-                <X className="w-5 h-5 text-gray-500 hover:text-black" />
+              <button type="button" aria-label="Close cart">
+                <X className="h-5 w-5 text-navy hover:text-gold" />
               </button>
             </Dialog.Close>
           </div>
 
           {cart.length === 0 ? (
-            <p className="text-gray-500">Your cart is empty.</p>
+            <p className="text-navy/60">Your bag is empty.</p>
           ) : (
             <>
               <div className="space-y-4">
                 {cart.map((item) => (
-                  <div key={`${item.id}-${item.color}-${item.size ?? ""}`} className="flex items-center gap-4 border-b pb-4">
+                  <div key={`${item.id}-${item.color}-${item.size ?? ""}`} className="flex items-center gap-4 border-b border-gold/20 pb-4">
                     <Image
                       src={item.image}
                       alt={item.name}
                       width={64}
                       height={64}
-                      className="rounded object-cover"
+                      className="object-cover"
                     />
                     <div className="flex-1">
-                      <p className="font-medium">{item.name}</p>
-                      <p className="text-sm text-gray-600">PKR {item.price}</p>
-
+                      <p className="font-medium text-navy">{item.name}</p>
+                      <p className="text-sm text-gold">PKR {item.price}</p>
                       {item.color && (
-                        <div className="flex items-center gap-2 mt-1">
-                          <span className="text-xs text-gray-500">Color:</span>
-                          <span className="text-xs text-gray-500 capitalize">{item.color}</span>
-                        </div>
+                        <p className="mt-1 text-xs capitalize text-navy/50">Colour: {item.color}</p>
                       )}
-
                       {item.size && (
-                        <div className="flex items-center gap-2 mt-1">
-                          <span className="text-xs text-gray-500">Size:</span>
-                          <span className="text-xs text-gray-500">{item.size}</span>
-                        </div>
+                        <p className="mt-1 text-xs text-navy/50">Size: {item.size}</p>
                       )}
-
-                      <div className="flex items-center gap-2 mt-2">
+                      <div className="mt-2 flex items-center gap-2">
                         <button
                           onClick={() => decreaseQuantity(item.id, item.color, item.size)}
                           className={cn(
-                            "w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100",
-                            item.quantity <= 1 && "opacity-50 cursor-not-allowed"
+                            "grid h-8 w-8 place-items-center border border-navy/20 hover:border-gold",
+                            item.quantity <= 1 && "cursor-not-allowed opacity-50"
                           )}
                           disabled={item.quantity <= 1}
                           title="Decrease quantity"
                         >
-                          <Minus className="w-4 h-4 text-gray-700" />
+                          <Minus className="h-4 w-4" />
                         </button>
-
                         <span className="min-w-[20px] text-center">{item.quantity}</span>
-
                         <button
                           onClick={() => increaseQuantity(item.id, item.color, item.size)}
-                          className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100"
+                          className="grid h-8 w-8 place-items-center border border-navy/20 hover:border-gold"
                           title="Increase quantity"
                         >
-                          <Plus className="w-4 h-4 text-gray-700" />
+                          <Plus className="h-4 w-4" />
                         </button>
                       </div>
                     </div>
-
                     <button onClick={() => removeFromCart(item.id, item.color, item.size)}>
-                      <Trash2 className="w-4 h-4 text-red-500 hover:text-red-700" />
+                      <Trash2 className="h-4 w-4 text-navy/40 hover:text-red-600" />
                     </button>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-6 border-t pt-4">
-                <div className="flex justify-between font-semibold mb-4">
+              <div className="mt-6 border-t border-gold/30 pt-4">
+                <div className="mb-4 flex justify-between font-display text-xl">
                   <span>Total</span>
-                  <span>PKR {total}</span>
+                  <span className="text-gold">PKR {total}</span>
                 </div>
                 <Button
-                  className="w-full"
+                  className="w-full rounded-none bg-navy text-cream hover:bg-gold hover:text-navy"
                   onClick={() => {
                     trackTikTokEvent("InitiateCheckout", buildTikTokCartParams(cart))
                     onOpenChange(false)
                     setTimeout(() => router.push("/checkout"), 50)
                   }}
                 >
-                  Go to Checkout
+                  Proceed to checkout
                 </Button>
               </div>
             </>
