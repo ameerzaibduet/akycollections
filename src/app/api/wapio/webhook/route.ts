@@ -166,7 +166,7 @@ export async function POST(request: Request) {
 
     try {
       body = JSON.parse(bodyText)
-    } catch (error) {
+    } catch {
       console.error(
         "Wapio webhook: invalid JSON"
       )

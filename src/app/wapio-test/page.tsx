@@ -30,7 +30,7 @@ export default function WapioTestPage() {
         status: response.status,
         ...data,
       })
-    } catch (error) {
+    } catch {
       setResult({
         success: false,
         error: "Could not connect to your API",

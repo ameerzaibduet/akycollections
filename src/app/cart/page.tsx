@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { buildTikTokCartParams, trackTikTokEvent } from "@/lib/tiktok"
+import Image from "next/image"
 
 export default function CartPage() {
   const {
@@ -42,10 +43,13 @@ export default function CartPage() {
                 key={`${item.id}-${item.color}-${item.size ?? ""}`}
                 className="flex items-center gap-6 border-b pb-4"
               >
-                <img
+                <Image
                   src={item.image}
                   alt={item.name}
-                  className="w-24 h-24 object-cover rounded"
+                  width={96}
+                  height={96}
+                  unoptimized
+                  className="h-24 w-24 rounded object-cover"
                 />
                 <div className="flex-1">
                   <h3 className="text-lg font-semibold">{item.name}</h3>

@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Pencil, Trash2 } from "lucide-react"
 import LoadingSpinner from "@/components/ui/LoadingSpinner"
+import Image from "next/image"
 
 export default function AdminPage() {
   const router = useRouter()
@@ -31,7 +32,7 @@ export default function AdminPage() {
       router.push("/admin/login")
     }
     setLoading(false)
-  }, [])
+  }, [router])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -133,7 +134,7 @@ export default function AdminPage() {
           {uploading ? (
             <p className="text-sm text-gray-500">Uploading...</p>
           ) : form.image ? (
-            <img src={form.image} alt="Preview" className="w-32 h-32 object-cover rounded-md border" />
+            <Image src={form.image} alt="Preview" width={128} height={128} unoptimized className="h-32 w-32 rounded-md border object-cover" />
           ) : null}
         </div>
         <textarea
@@ -168,10 +169,13 @@ export default function AdminPage() {
                   <td className="border px-2 py-1">PKR {p.price}</td>
                   <td className="border px-2 py-1">{p.category}</td>
                   <td className="border px-2 py-1">
-                    <img
+                    <Image
                       src={p.image}
                       alt={p.name}
-                      className="w-12 h-12 object-cover rounded"
+                      width={48}
+                      height={48}
+                      unoptimized
+                      className="h-12 w-12 rounded object-cover"
                     />
                   </td>
                   <td className="border px-2 py-1">

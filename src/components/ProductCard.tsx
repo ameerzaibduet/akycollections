@@ -63,7 +63,7 @@ export default function ProductCard({ product }: Props) {
   return (
     <div
       onClick={handleViewProduct}
-      className="group flex h-full cursor-pointer flex-col border border-gold/30 bg-white transition duration-300 hover:border-gold hover:shadow-[0_16px_40px_rgba(11,29,54,0.08)]"
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-xl border border-gold/25 bg-white shadow-[0_5px_24px_rgba(11,29,54,0.035)] transition duration-300 hover:-translate-y-1 hover:border-gold/70 hover:shadow-[0_18px_42px_rgba(11,29,54,0.12)]"
     >
       <div
         className={

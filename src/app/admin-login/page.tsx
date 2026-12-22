@@ -15,7 +15,7 @@ export default function AdminLoginPage() {
     if (localStorage.getItem("isAdmin") === "true") {
       router.replace("/admin")
     }
-  }, [])
+  }, [router])
 
   const handleLogin = () => {
     if (password === "admin123") {

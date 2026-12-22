@@ -100,7 +100,7 @@ export default function HomePage() {
       <section className="px-6 py-20 md:px-10">
         <div className="relative mx-auto max-w-7xl overflow-hidden bg-navy px-8 py-20 md:px-16">
           <div className="pointer-events-none absolute inset-3 border border-gold/50" />
-          <img src="/newarrival.png" alt="Winter collection" className="absolute inset-0 h-full w-full object-cover opacity-25" />
+          <Image src="/newarrival.png" alt="Winter collection" fill sizes="100vw" className="object-cover opacity-25" />
           <div className="relative z-10 max-w-lg">
             <p className="text-[11px] uppercase tracking-[0.3em] text-gold">Seasonal edit</p>
             <h3 className="mt-4 font-display text-5xl text-cream md:text-6xl">Winter edition</h3>

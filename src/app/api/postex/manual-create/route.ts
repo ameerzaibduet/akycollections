@@ -12,9 +12,6 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid PostEx account" }, { status: 400 })
     }
 
-    // ✅ Order Detail (REQUIRED)
-    const orderDetail = `Manual Order | Items: ${body.items} | Weight: ${body.weight}kg`
-
     // 📦 PostEx Payload
     const payload = {
       orderRefNumber: body.referenceId,

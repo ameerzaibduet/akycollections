@@ -50,7 +50,7 @@
 }
 
 :root {
-  --radius: 0.25rem;
+  --radius: 0.75rem;
   --background: #f6f1e8;
   --foreground: #0b1d36;
   --card: #fffdf8;
@@ -125,10 +125,15 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "ss01" on;
+    text-rendering: optimizeLegibility;
   }
   h1, h2, h3, .font-display {
     font-family: var(--font-cormorant), ui-serif, Georgia, serif;
+    letter-spacing: -0.025em;
   }
+  h1 { text-wrap: balance; }
+  a, button { -webkit-tap-highlight-color: transparent; }
 }
 
 @layer utilities {

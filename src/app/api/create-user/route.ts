@@ -68,7 +68,7 @@ export async function POST(req: Request) {
       userId: data.user.id,
     })
 
-  } catch (err) {
+  } catch {
     return NextResponse.json(
       { error: "Server error" },
       { status: 500 }
