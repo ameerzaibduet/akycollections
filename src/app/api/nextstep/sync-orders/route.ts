@@ -2,10 +2,11 @@ import { NextResponse } from "next/server"
 import { chunkArray } from "@/lib/courier/chunk"
 import { getSyncCutoffIso, shouldSyncOrder } from "@/lib/courier/sync-filters"
 import { parseNextStepDeliveryDate, trackOrdersStatus } from "@/lib/nextstep/client"
-import { supabaseServer } from "@/utils/supabase/server"
+import { getSupabaseServer } from "@/utils/supabase/server"
 
 export async function POST() {
   try {
+    const supabaseServer = getSupabaseServer()
     const cutoff = getSyncCutoffIso()
 
     const { data: orders, error } = await supabaseServer

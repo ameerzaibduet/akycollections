@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server"
 import axios from "axios"
 import { POSTEX_ACCOUNTS } from "@/lib/postexAccounts"
-import { supabaseServer } from "@/utils/supabase/server"
+import { getSupabaseServer } from "@/utils/supabase/server"
 
 export async function POST(req: Request) {
   try {
+    const supabaseServer = getSupabaseServer()
     const body = await req.json()
 
     const token = POSTEX_ACCOUNTS[body.postexAccount]

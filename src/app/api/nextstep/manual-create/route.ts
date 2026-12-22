@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server"
 import { registerOrders, normalizePhone } from "@/lib/nextstep/client"
-import { supabaseServer } from "@/utils/supabase/server"
+import { getSupabaseServer } from "@/utils/supabase/server"
 
 export async function POST(req: Request) {
   try {
+    const supabaseServer = getSupabaseServer()
     const body = await req.json()
     const locationId =
       body.pickupLocationId || process.env.NEXTSTEP_PICKUP_LOCATION_ID || null

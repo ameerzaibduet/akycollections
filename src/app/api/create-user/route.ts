@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server"
-import { supabaseServer } from "../../../utils/supabase/server";
+import { getSupabaseServer } from "@/utils/supabase/server"
 
 export async function POST(req: Request) {
   try {
+    const supabaseServer = getSupabaseServer()
     const { name, role, mobile, password } = await req.json()
 
     if (!name || !role || !mobile || !password) {
